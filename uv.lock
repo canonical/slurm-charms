@@ -1264,10 +1264,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiosmtpd", marker = "extra == 'dev'", specifier = "==1.4.6" },
-<<<<<<< HEAD
     { name = "charmed-hpc-libs", extras = ["all"], marker = "extra == 'dev'", specifier = "~=0.7.1" },
-=======
->>>>>>> 7e571d6 (chore(deps): bump `charmed-hpc-libs` to 0.7.1)
     { name = "charmed-hpc-libs", extras = ["all"], marker = "extra == 'dev'", specifier = ">=0.7.1" },
     { name = "charmed-slurm-oci-runtime-interface", marker = "extra == 'dev'", editable = "pkg/slurm-oci-runtime-interface" },
     { name = "charmed-slurm-sackd-interface", marker = "extra == 'dev'", editable = "internal/sackd-interface" },
@@ -1296,11 +1293,7 @@ requires-dist = [
     { name = "pytest-jubilant-bdd", marker = "extra == 'dev'", specifier = "~=0.18" },
     { name = "pytest-mock", marker = "extra == 'dev'", specifier = "~=3.17" },
     { name = "pytest-order", marker = "extra == 'dev'", specifier = "~=1.5" },
-<<<<<<< HEAD
     { name = "python-dotenv", marker = "extra == 'dev'", specifier = "~=1.2" },
-=======
-    { name = "python-dotenv", marker = "extra == 'dev'", specifier = "~=1.2.2" },
->>>>>>> 7e571d6 (chore(deps): bump `charmed-hpc-libs` to 0.7.1)
     { name = "pyyaml", marker = "extra == 'dev'" },
     { name = "rtoml", marker = "extra == 'dev'", specifier = "~=0.14" },
     { name = "ruff", marker = "extra == 'dev'" },
