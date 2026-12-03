@@ -106,6 +106,7 @@ class TestSlurmManager:
                     "install",
                     "-y",
                     "slurmctld",
+                    "slurm-wlm-plugins",
                     "libpmix-dev",
                 ]
             case "slurmd":

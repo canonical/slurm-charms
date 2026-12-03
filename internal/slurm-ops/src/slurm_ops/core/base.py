@@ -54,7 +54,7 @@ _logger = logging.getLogger(__name__)
 
 _ADDITIONAL_SLURM_PACKAGES: dict[str, list[str]] = {
     "sackd": ["slurm-client"],
-    "slurmctld": ["libpmix-dev"],
+    "slurmctld": ["slurm-wlm-plugins", "libpmix-dev"],
     "slurmd": ["slurm-client", "libpmix-dev", "openmpi-bin"],
     "slurmrestd": ["slurm-wlm-basic-plugins"],
 }
