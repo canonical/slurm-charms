@@ -118,8 +118,7 @@ def job_run_executes_as_user(context: Context, unit: str, user: str) -> None:
             failed = attempt()
         except Exception as exc:
             raise AssertionError(
-                f"'{command}' as '{user}' on '{unit}' never completed "
-                f"(last attempt raised: {exc})"
+                f"'{command}' as '{user}' on '{unit}' never completed (last attempt raised: {exc})"
             ) from None
         if failed is None:
             return
