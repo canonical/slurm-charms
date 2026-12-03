@@ -230,7 +230,9 @@ class TestSlurmManager:
             case _:
                 assert mock_run.call_args[0][0] == ["systemctl", "daemon-reload"]
 
-    def test_reconfigure(self, mock_manager, mock_run, mocker: MockerFixture, fs: FakeFilesystem) -> None:
+    def test_reconfigure(
+        self, mock_manager, mock_run, mocker: MockerFixture, fs: FakeFilesystem
+    ) -> None:
         """Test the `reconfigure` method."""
         manager, service = mock_manager
 
@@ -312,6 +314,4 @@ class TestSlurmManager:
         with pytest.raises(SlurmOpsError) as exec_info:
             manager.reconfigure(**kwargs)
 
-        assert exec_info.value.message == (
-            f"failed to reconfigure Slurm service '{service}'"
-        )
+        assert exec_info.value.message == (f"failed to reconfigure Slurm service '{service}'")

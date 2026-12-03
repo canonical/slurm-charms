@@ -70,6 +70,7 @@ IGNORE_PATTERNS = (
 )
 """Output fragments that indicate the probe itself is broken rather than denied."""
 
+
 def exec_as_user(
     context: Context, command: str, unit: str, user: str, wait: int | None = None
 ) -> Task:
