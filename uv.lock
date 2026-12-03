@@ -336,7 +336,7 @@ wheels = [
 
 [[package]]
 name = "cosl"
-version = "1.11.1"
+version = "1.12.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "diskcache" },
@@ -346,9 +346,9 @@ dependencies = [
     { name = "tenacity" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ef/86/e53a760e72842c1dbb815622908986fb1ece7f3c4807809965ed3b152b71/cosl-1.11.1.tar.gz", hash = "sha256:76486916bd62e4ddd3b3a3076bcac23278b275f9e0799d0fb35370ebac2011b7", size = 182897, upload-time = "2026-09-30T18:02:04.29Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e7/f4/0362e434cba597a6afe53d0333411922ded7034481dbcf6f95631ecafbd5/cosl-1.12.1.tar.gz", hash = "sha256:9126f4d239ba83c0a36e3e06209a0f1df00484626797f8d12f5336a92e709afc", size = 189445, upload-time = "2026-11-25T20:10:32.846Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ff/47/a720b5b129a6df36c6ab10932705013d786b239ce926b205fbdedb39e097/cosl-1.11.1-py3-none-any.whl", hash = "sha256:4906f990cf823715b85523e6a49681a7596b03cb936c18ce38e381bfb8ab55be", size = 46037, upload-time = "2026-09-30T18:02:03.198Z" },
+    { url = "https://files.pythonhosted.org/packages/aa/da/7947147e805308e9e2334256cc54f293175f87689fbf642ce69df106b160/cosl-1.12.1-py3-none-any.whl", hash = "sha256:b939004e0eaf4c5af4e28329309a7999a4204e45f6fb94704f66679898da7e2a", size = 47660, upload-time = "2026-11-25T20:10:31.903Z" },
 ]
 
 [[package]]
@@ -1274,7 +1274,7 @@ requires-dist = [
     { name = "charmed-slurm-slurmrestd-interface", marker = "extra == 'dev'", editable = "internal/slurmrestd-interface" },
     { name = "charmlibs-apt", marker = "extra == 'dev'", specifier = "~=1.0" },
     { name = "codespell", marker = "extra == 'dev'" },
-    { name = "cosl", marker = "extra == 'dev'", specifier = "~=1.11" },
+    { name = "cosl", marker = "extra == 'dev'", specifier = "~=1.12" },
     { name = "coverage", extras = ["toml"], marker = "extra == 'dev'" },
     { name = "cryptography", marker = "extra == 'dev'", specifier = "~=50.0" },
     { name = "flake8", marker = "extra == 'dev'" },
