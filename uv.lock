@@ -122,11 +122,11 @@ wheels = [
 
 [[package]]
 name = "charmed-hpc-libs"
-version = "0.7.1"
+version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/e3/97/e6e002e36ee99da5e23b5da74e77c06db9bd0629b5ffab778881cc0db480/charmed_hpc_libs-0.7.1.tar.gz", hash = "sha256:010d550f2b5cf1ff8dfbb0b01426b9b66deb4071865ace8370c82de005fee04c", size = 64499, upload-time = "2026-08-19T19:38:05.146Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/51/62/a1c1fd103e5679999141a91b06db5a64ef5e83dffdd12c247936d7be1dd7/charmed_hpc_libs-0.8.0.tar.gz", hash = "sha256:06db380a3bed62ee3fe558750afc0b6ffda7b67f6aa0b36b542a039631b64990", size = 64467, upload-time = "2026-09-25T14:48:35.504Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/19/47/31788cd09344bc522414344549167ff81dc0fc94b3aa3968c31ce0bb4478/charmed_hpc_libs-0.7.1-py3-none-any.whl", hash = "sha256:a24bb20bf8e510d734f2dea5f6156e736d8c18c0ef778bed8bc218a34d011e87", size = 33938, upload-time = "2026-08-19T19:38:03.981Z" },
+    { url = "https://files.pythonhosted.org/packages/13/15/c3b63ee2cbf3301e3c1b74ebf8eb291cac5bc722086462c942efaf5baf9e/charmed_hpc_libs-0.8.0-py3-none-any.whl", hash = "sha256:c7a714ee7a67a8151e05432756b33828c3bd0abfb79491f6f53fb04d14d25628", size = 33959, upload-time = "2026-09-25T14:48:34.471Z" },
 ]
 
 [package.optional-dependencies]
@@ -714,16 +714,16 @@ wheels = [
 
 [[package]]
 name = "ops"
-version = "3.9.0"
+version = "3.10.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "opentelemetry-api" },
     { name = "pyyaml" },
     { name = "websocket-client" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0f/03/d87306f7e704a0f75f461d40d6141bfbd1ea38ba329ca0e88f6c3a20cfd5/ops-3.9.0.tar.gz", hash = "sha256:f8fd7fa05359e9fc057663b1a652602f5803db0b37e1bbfe9b63971c54e4b3b3", size = 420379, upload-time = "2026-10-08T05:36:18.184Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b0/d1/162c2ae983930c3265d5b71b29d1b52bd1e88f71fde1838147ebbf24937e/ops-3.10.1.tar.gz", hash = "sha256:47b115808a07b947c7c371fab5dd2d0f55b173a294c66130a550925e9c36b93b", size = 445577, upload-time = "2026-12-04T04:20:47.169Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7f/2f/faf83b14fd88c0e5ae26a4f5eb66f06f708fe322223823acfd45f8d32594/ops-3.9.0-py3-none-any.whl", hash = "sha256:2dc7a77edae408886ccd348be590df0e03589dfe5e3e115e238d5746850eed0c", size = 219271, upload-time = "2026-10-08T05:36:14.03Z" },
+    { url = "https://files.pythonhosted.org/packages/70/2c/4e8502e7c65a2c6e61110026be2baf7bf20eb2ef4c05d84570c357a9e6d2/ops-3.10.1-py3-none-any.whl", hash = "sha256:0897469b92555ca5aae479559e125fe2dea78c2b091e0c05e2341c7875695ac9", size = 229290, upload-time = "2026-12-04T04:20:43.35Z" },
 ]
 
 [package.optional-dependencies]
@@ -733,16 +733,16 @@ testing = [
 
 [[package]]
 name = "ops-scenario"
-version = "8.9.0"
+version = "8.10.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ops" },
     { name = "pyyaml" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2c/c7/51b9878f732ffb5363ec34c9a078db3f8fbb691c1fc3d225d959d1f9c6c0/ops_scenario-8.9.0.tar.gz", hash = "sha256:08e4aae5d6306f0a0b772c806d6f72d8238e106459303d2fb9288b72cbcc348f", size = 132424, upload-time = "2026-10-08T05:36:19.545Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2d/f1/a014f1517974cc7b0dc7426b47c72482e50d895e44d5820e5af15733062f/ops_scenario-8.10.1.tar.gz", hash = "sha256:452119432417d88c67e688083912ae7fc2e51c10d65f84bd4b59cb855617b30b", size = 158488, upload-time = "2026-12-04T04:20:48.752Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2b/f8/2c2d655af358c708e49f8bffa0f40b4fa81e84ad9c234372543f143bc737/ops_scenario-8.9.0-py3-none-any.whl", hash = "sha256:a6ff1ed5d0f71b419cf9aa36c85094afbd4fb44bae0567a151634f8d0dde2351", size = 75885, upload-time = "2026-10-08T05:36:15.641Z" },
+    { url = "https://files.pythonhosted.org/packages/52/1b/81311ba843cad2cc8bac54ce672241d600f795749a1edc2742fef9f4d877/ops_scenario-8.10.1-py3-none-any.whl", hash = "sha256:beec45682aaca39fc57b79350e7917ca4049c50c82a34473de58710ece63437e", size = 89395, upload-time = "2026-12-04T04:20:44.645Z" },
 ]
 
 [[package]]
@@ -1267,8 +1267,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiosmtpd", marker = "extra == 'dev'", specifier = "==1.4.6" },
-    { name = "charmed-hpc-libs", extras = ["all"], marker = "extra == 'dev'", specifier = "~=0.7.1" },
     { name = "charmed-hpc-libs", extras = ["all"], marker = "extra == 'dev'", specifier = ">=0.7.1" },
+    { name = "charmed-hpc-libs", extras = ["all"], marker = "extra == 'dev'", specifier = ">=0.8.0" },
     { name = "charmed-slurm-oci-runtime-interface", marker = "extra == 'dev'", editable = "pkg/slurm-oci-runtime-interface" },
     { name = "charmed-slurm-sackd-interface", marker = "extra == 'dev'", editable = "internal/sackd-interface" },
     { name = "charmed-slurm-slurmctld-interface", marker = "extra == 'dev'", editable = "pkg/slurmctld-interface" },
@@ -1284,8 +1284,8 @@ requires-dist = [
     { name = "influxdb", marker = "extra == 'dev'", specifier = "==5.3.2" },
     { name = "jubilant", marker = "extra == 'dev'", specifier = "~=1.15" },
     { name = "nvidia-ml-py", marker = "extra == 'dev'", specifier = "==12.560.30" },
-    { name = "ops", marker = "extra == 'dev'", specifier = "~=3.9.0" },
-    { name = "ops", extras = ["testing"], marker = "extra == 'dev'", specifier = "~=3.9.0" },
+    { name = "ops", marker = "extra == 'dev'", specifier = "~=3.10.0" },
+    { name = "ops", extras = ["testing"], marker = "extra == 'dev'", specifier = "~=3.10.0" },
     { name = "psutil", marker = "extra == 'dev'", specifier = "~=7.2" },
     { name = "pydantic", marker = "extra == 'dev'", specifier = "~=2.14" },
     { name = "pyfakefs", marker = "extra == 'dev'", specifier = "==6.3.2" },
