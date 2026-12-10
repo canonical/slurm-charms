@@ -23,7 +23,7 @@ requires-python = ">=3.14"
 dependencies = [
     "charmed-hpc-libs[ops] >= 0.7.1",
     "cryptography~=51.0",
-    "nvidia-ml-py == 12.560.30",
+    "nvidia-ml-py==13.615.71",
     "slurmutils<2.0.0,>=1.1.1",
 ]
 
