@@ -693,11 +693,11 @@ wheels = [
 
 [[package]]
 name = "nvidia-ml-py"
-version = "12.560.30"
+version = "13.615.71"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/53/10/5f34de4a71db8b2b7ec4269f4a33287f24c23e2857ea3187c977b7bc3604/nvidia-ml-py-12.560.30.tar.gz", hash = "sha256:f0254dc7400647680a072ee02509bfd46102b60bdfeca321576d4d4817e7fe97", size = 39194, upload-time = "2024-08-14T16:27:12.647Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fd/30/b25216758be3d3e2834825d8193609e2d71c770a8bd7984438c058c90268/nvidia_ml_py-13.615.71.tar.gz", hash = "sha256:bebe4e48f51b1dc75028c0815cb7bfa14a31a5bb80be70c9d980c6036953fc3d", size = 57485, upload-time = "2026-09-25T15:15:28.226Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/f3/a69ce0b1a1e12fbf6b2ad9f4c14c9999fdbdf15f2478d210f0fd501ddc98/nvidia_ml_py-12.560.30-py3-none-any.whl", hash = "sha256:fea371c94d63e38a611c17bbb85fe400e9c8ddb9e8684a9cd0e47786a4bc3c73", size = 40526, upload-time = "2024-08-14T16:27:11.379Z" },
+    { url = "https://files.pythonhosted.org/packages/53/a1/1681dfa1c904d4e3e72e51b55a0ff012d50b766843ef832d584abe2113c6/nvidia_ml_py-13.615.71-py3-none-any.whl", hash = "sha256:959bf4adf6fe1308e4bd739e722236b0d1ec8392e2cefad33ff70c311380b9b6", size = 58132, upload-time = "2026-09-25T15:15:26.54Z" },
 ]
 
 [[package]]
@@ -1267,8 +1267,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiosmtpd", marker = "extra == 'dev'", specifier = "==1.4.6" },
+    { name = "charmed-hpc-libs", extras = ["all"], marker = "extra == 'dev'", specifier = "~=0.8.0" },
     { name = "charmed-hpc-libs", extras = ["all"], marker = "extra == 'dev'", specifier = ">=0.7.1" },
-    { name = "charmed-hpc-libs", extras = ["all"], marker = "extra == 'dev'", specifier = ">=0.8.0" },
     { name = "charmed-slurm-oci-runtime-interface", marker = "extra == 'dev'", editable = "pkg/slurm-oci-runtime-interface" },
     { name = "charmed-slurm-sackd-interface", marker = "extra == 'dev'", editable = "internal/sackd-interface" },
     { name = "charmed-slurm-slurmctld-interface", marker = "extra == 'dev'", editable = "pkg/slurmctld-interface" },
@@ -1283,7 +1283,7 @@ requires-dist = [
     { name = "flake8", marker = "extra == 'dev'" },
     { name = "influxdb", marker = "extra == 'dev'", specifier = "==5.3.2" },
     { name = "jubilant", marker = "extra == 'dev'", specifier = "~=1.15" },
-    { name = "nvidia-ml-py", marker = "extra == 'dev'", specifier = "==12.560.30" },
+    { name = "nvidia-ml-py", marker = "extra == 'dev'", specifier = "==13.615.71" },
     { name = "ops", marker = "extra == 'dev'", specifier = "~=3.10.0" },
     { name = "ops", extras = ["testing"], marker = "extra == 'dev'", specifier = "~=3.10.0" },
     { name = "psutil", marker = "extra == 'dev'", specifier = "~=7.2" },
@@ -1320,7 +1320,7 @@ dependencies = [
 requires-dist = [
     { name = "charmed-hpc-libs", extras = ["ops"], specifier = ">=0.7.1" },
     { name = "cryptography", specifier = "~=51.0" },
-    { name = "nvidia-ml-py", specifier = "==12.560.30" },
+    { name = "nvidia-ml-py", specifier = "==13.615.71" },
     { name = "slurmutils", specifier = ">=1.1.1,<2.0.0" },
 ]
 
