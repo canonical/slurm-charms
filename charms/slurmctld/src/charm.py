@@ -21,6 +21,7 @@ import secrets
 
 import mail
 import ops
+from charmed_hpc_libs.errors import SystemdError
 from charmed_hpc_libs.ops import (
     ConfigObserver,
     StopCharm,
@@ -227,13 +228,16 @@ class SlurmctldCharm(ops.CharmBase):
                         manager.set(content)
 
             self.unit.set_workload_version(self.slurmctld.version())
-        except SlurmOpsError as e:
+        except (SlurmOpsError, SystemdError) as e:
+            error_message = {
+                SlurmOpsError: "Failed to install `slurmctld`",
+                SystemdError: "Failed to stop `slurmctld` after install",
+            }
+
             logger.error(e.message)
             event.defer()
             raise StopCharm(
-                ops.BlockedStatus(
-                    "Failed to install `slurmctld`. See `juju debug-log` for details."
-                )
+                ops.BlockedStatus(f"{error_message[type(e)]}. See `juju debug-log` for details.")
             )
 
         self.unit.open_port("tcp", SLURMCTLD_PORT)
@@ -314,11 +318,16 @@ class SlurmctldCharm(ops.CharmBase):
 
             self.slurmctld.service.enable()
             self.slurmctld.service.restart()
-        except SlurmOpsError as e:
+        except (SlurmOpsError, SystemdError) as e:
+            error_message = {
+                SlurmOpsError: "Failed to start `slurmctld`",
+                SystemdError: "Failed to start `slurmctld`",
+            }
+
             logger.error(e.message)
             event.defer()
             raise StopCharm(
-                ops.BlockedStatus("Failed to start `slurmctld`. See `juju debug-log` for details")
+                ops.BlockedStatus(f"{error_message[type(e)]}. See `juju debug-log` for details")
             )
 
     @refresh

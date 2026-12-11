@@ -139,7 +139,7 @@ class SlurmdCharm(ops.CharmBase):
             self.slurmd.node_exporter.set_web_listen_address(f":{NODE_EXPORTER_PORT}")
             self.slurmd.node_exporter.set_collectors(NODE_EXPORTER_COLLECTORS)
             self.slurmd.node_exporter.service.enable()
-        except (SlurmOpsError, GPUOpsError, rdma.RDMAOpsError, SnapError) as e:
+        except (SlurmOpsError, GPUOpsError, rdma.RDMAOpsError, SnapError, SystemdError) as e:
             # FIXME: https://github.com/canonical/charmed-hpc-libs/issues/134
             #  Investigate how to provide more granular status messages
             #  such as when it's the `dcgm-exporter` snap that fails to install
@@ -149,6 +149,7 @@ class SlurmdCharm(ops.CharmBase):
                 GPUOpsError: "Failed to install GPU packages",
                 rdma.RDMAOpsError: "Failed to install RDMA drivers",
                 SnapError: "Failed to install `node-exporter`",
+                SystemdError: "Failed to configure services after install",
             }
 
             event.defer()

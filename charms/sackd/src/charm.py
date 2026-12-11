@@ -96,10 +96,11 @@ class SackdCharm(ops.CharmBase):
             self.sackd.node_exporter.set_web_listen_address(f":{NODE_EXPORTER_PORT}")
             self.sackd.node_exporter.set_collectors(NODE_EXPORTER_COLLECTORS)
             self.sackd.node_exporter.service.enable()
-        except (SlurmOpsError, SnapError) as e:
+        except (SlurmOpsError, SnapError, SystemdError) as e:
             error_message = {
                 SlurmOpsError: "Failed to install `sackd`",
                 SnapError: "Failed to install `node-exporter`",
+                SystemdError: "Failed to configure services after install",
             }
 
             logger.error(e.message)
@@ -124,11 +125,16 @@ class SackdCharm(ops.CharmBase):
             self.sackd.conf_server = data.controllers
             self.sackd.service.enable()
             self.sackd.service.restart()
-        except SlurmOpsError as e:
+        except (SlurmOpsError, SystemdError) as e:
+            error_message = {
+                SlurmOpsError: "Failed to start `sackd`",
+                SystemdError: "Failed to start `sackd`",
+            }
+
             logger.error(e.message)
             event.defer()
             raise StopCharm(
-                ops.BlockedStatus("Failed to start `sackd`. See `juju debug-log` for details")
+                ops.BlockedStatus(f"{error_message[type(e)]}. See `juju debug-log` for details")
             )
 
     @refresh
@@ -139,11 +145,16 @@ class SackdCharm(ops.CharmBase):
             self.sackd.service.stop()
             self.sackd.service.disable()
             del self.sackd.conf_server
-        except SlurmOpsError as e:
+        except (SlurmOpsError, SystemdError) as e:
+            error_message = {
+                SlurmOpsError: "Failed to stop `sackd`",
+                SystemdError: "Failed to stop `sackd`",
+            }
+
             logger.error(e.message)
             event.defer()
             raise StopCharm(
-                ops.BlockedStatus("Failed to stop `sackd`. See `juju debug-log` for details")
+                ops.BlockedStatus(f"{error_message[type(e)]}. See `juju debug-log` for details")
             )
 
     @refresh
