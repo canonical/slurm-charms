@@ -73,13 +73,16 @@ class SlurmrestdCharm(ops.CharmBase):
             self.slurmrestd.service.stop()
             self.slurmrestd.service.disable()
             self.unit.set_workload_version(self.slurmrestd.version())
-        except SlurmOpsError as e:
+        except (SlurmOpsError, SystemdError) as e:
+            error_message = {
+                SlurmOpsError: "Failed to install `slurmrestd`",
+                SystemdError: "Failed to stop `slurmrestd` after install",
+            }
+
             logger.error(e.message)
             event.defer()
             raise StopCharm(
-                ops.BlockedStatus(
-                    "Failed to install `slurmrestd`. See `juju debug-log` for details."
-                )
+                ops.BlockedStatus(f"{error_message[type(e)]}. See `juju debug-log` for details.")
             )
 
         self.unit.open_port("tcp", SLURMRESTD_PORT)
@@ -144,7 +147,17 @@ class SlurmrestdCharm(ops.CharmBase):
         # Other Slurm charms reload the service here. That is not possible for slurmrestd as the
         # process shuts down when the reload signal is sent. Restart instead.
         # TODO: Determine a zero-downtime solution
-        self.slurmrestd.service.restart()
+        try:
+            self.slurmrestd.service.restart()
+        except SystemdError as e:
+            logger.error("failed to restart slurmrestd.service. reason:\n%s", e)
+            event.defer()
+            raise StopCharm(
+                ops.BlockedStatus(
+                    "Failed to apply new Slurm authentication key. "
+                    "See `juju debug-log` for details"
+                )
+            )
 
 
 if __name__ == "__main__":

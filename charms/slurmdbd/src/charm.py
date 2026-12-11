@@ -20,6 +20,7 @@ import logging
 from urllib.parse import urlparse
 
 import ops
+from charmed_hpc_libs.errors import SystemdError
 from charmed_hpc_libs.ops import ConfigObserver, get_ingress_address
 from charmed_hpc_libs.ops.conditions import StopCharm, block_unless, leader, refresh, wait_unless
 from charmed_slurm_slurmctld_interface import JWT_KEY_LABEL
@@ -95,13 +96,16 @@ class SlurmdbdCharm(ops.CharmBase):
             self.slurmdbd.service.stop()
             self.slurmdbd.service.disable()
             self.unit.set_workload_version(self.slurmdbd.version())
-        except SlurmOpsError as e:
+        except (SlurmOpsError, SystemdError) as e:
+            error_message = {
+                SlurmOpsError: "Failed to install `slurmdbd`",
+                SystemdError: "Failed to stop `slurmdbd` after install",
+            }
+
             logger.error(e.message)
             event.defer()
             raise StopCharm(
-                ops.BlockedStatus(
-                    "Failed to install `slurmdbd`. See `juju debug-log` for details."
-                )
+                ops.BlockedStatus(f"{error_message[type(e)]}. See `juju debug-log` for details.")
             )
 
         self.unit.open_port("tcp", SLURMDBD_PORT)
@@ -178,7 +182,16 @@ class SlurmdbdCharm(ops.CharmBase):
         # SIGHUP reload signal does not reload the key file. Restart instead.
         # TODO: Determine a zero-downtime solution. Consider filing a Slurm bug requesting slurmdbd
         # reloading match the behavior of sackd, slurmctld and slurmd.
-        self.slurmdbd.service.restart()
+        try:
+            self.slurmdbd.service.restart()
+        except SystemdError as e:
+            logger.error("failed to restart slurmdbd.service. reason:\n%s", e)
+            event.defer()
+            raise StopCharm(
+                ops.BlockedStatus(
+                    f"Failed to apply new {name} key. See `juju debug-log` for details"
+                )
+            )
         logger.info("%s updated successfully", event.secret.label)
 
     @leader
