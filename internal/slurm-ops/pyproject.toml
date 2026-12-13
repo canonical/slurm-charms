@@ -21,7 +21,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "charmed-hpc-libs[ops] >= 0.7.1",
+    "charmed-hpc-libs[ops]>=0.8.0",
     "cryptography~=51.0",
     "nvidia-ml-py==13.615.71",
     "slurmutils<2.0.0,>=1.1.1",

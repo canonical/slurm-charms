@@ -1318,7 +1318,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "charmed-hpc-libs", extras = ["ops"], specifier = ">=0.7.1" },
+    { name = "charmed-hpc-libs", extras = ["ops"], specifier = ">=0.8.0" },
     { name = "cryptography", specifier = "~=51.0" },
     { name = "nvidia-ml-py", specifier = "==13.615.71" },
     { name = "slurmutils", specifier = ">=1.1.1,<2.0.0" },
