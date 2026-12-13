@@ -190,7 +190,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "charmed-hpc-libs", extras = ["interfaces", "ops"], specifier = "~=0.6" },
+    { name = "charmed-hpc-libs", extras = ["interfaces", "ops"], specifier = "~=0.8" },
     { name = "ops", specifier = "~=3.0" },
     { name = "slurmutils", specifier = ">=1.1.1,<2.0.0" },
 ]
