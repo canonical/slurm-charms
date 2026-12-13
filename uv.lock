@@ -1285,7 +1285,7 @@ requires-dist = [
     { name = "jubilant", marker = "extra == 'dev'", specifier = "~=1.15" },
     { name = "nvidia-ml-py", marker = "extra == 'dev'", specifier = "==13.615.71" },
     { name = "ops", marker = "extra == 'dev'", specifier = "~=3.10.0" },
-    { name = "ops", extras = ["testing"], marker = "extra == 'dev'", specifier = "~=3.10.0" },
+    { name = "ops", extras = ["testing"], marker = "extra == 'dev'", specifier = "~=3.10.1" },
     { name = "psutil", marker = "extra == 'dev'", specifier = "~=7.2" },
     { name = "pydantic", marker = "extra == 'dev'", specifier = "~=2.14" },
     { name = "pyfakefs", marker = "extra == 'dev'", specifier = "==6.3.2" },
