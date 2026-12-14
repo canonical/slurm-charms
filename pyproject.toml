@@ -44,7 +44,7 @@ dev = [
 
     # Tests
     "charmed-hpc-libs[all] >= 0.7.1",
-    "ops[testing]~=3.10.1",
+    "ops[testing]~=3.10",
     "python-dotenv~=1.2",
     "pyfakefs == 6.3.2",
     "pytest-mock ~= 3.17",
