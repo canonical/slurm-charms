@@ -319,15 +319,10 @@ class SlurmctldCharm(ops.CharmBase):
             self.slurmctld.service.enable()
             self.slurmctld.service.restart()
         except (SlurmOpsError, SystemdError) as e:
-            error_message = {
-                SlurmOpsError: "Failed to start `slurmctld`",
-                SystemdError: "Failed to start `slurmctld`",
-            }
-
             logger.error(e.message)
             event.defer()
             raise StopCharm(
-                ops.BlockedStatus(f"{error_message[type(e)]}. See `juju debug-log` for details")
+                ops.BlockedStatus("Failed to start `slurmctld`. See `juju debug-log` for details")
             )
 
     @refresh

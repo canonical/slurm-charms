@@ -126,15 +126,10 @@ class SackdCharm(ops.CharmBase):
             self.sackd.service.enable()
             self.sackd.service.restart()
         except (SlurmOpsError, SystemdError) as e:
-            error_message = {
-                SlurmOpsError: "Failed to start `sackd`",
-                SystemdError: "Failed to start `sackd`",
-            }
-
             logger.error(e.message)
             event.defer()
             raise StopCharm(
-                ops.BlockedStatus(f"{error_message[type(e)]}. See `juju debug-log` for details")
+                ops.BlockedStatus("Failed to start `sackd`. See `juju debug-log` for details")
             )
 
     @refresh
@@ -146,15 +141,10 @@ class SackdCharm(ops.CharmBase):
             self.sackd.service.disable()
             del self.sackd.conf_server
         except (SlurmOpsError, SystemdError) as e:
-            error_message = {
-                SlurmOpsError: "Failed to stop `sackd`",
-                SystemdError: "Failed to stop `sackd`",
-            }
-
             logger.error(e.message)
             event.defer()
             raise StopCharm(
-                ops.BlockedStatus(f"{error_message[type(e)]}. See `juju debug-log` for details")
+                ops.BlockedStatus("Failed to stop `sackd`. See `juju debug-log` for details")
             )
 
     @refresh
