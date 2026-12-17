@@ -61,6 +61,7 @@ dev = [
     # Linting
     "ruff",
     "codespell",
+    "charmlint~=0.3",
     "pyright",
 
     # TiCS scan dependencies

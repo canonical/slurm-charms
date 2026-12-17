@@ -255,6 +255,18 @@ wheels = [
 ]
 
 [[package]]
+name = "charmlint"
+version = "0.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b0/09/8b7323a63e4477137c5f2fa44ac5208188e65fb20042530db3dcfcaffb7b/charmlint-0.5.0.tar.gz", hash = "sha256:98d7e489d43ca42ca61e2bb19096b122291d1c6778b95ef9ee5b6f30dc6faaff", size = 389249, upload-time = "2026-12-04T01:35:01.452Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0b/cc/2ea15cdf11b75047dd27c5591f597accdc208755cd5f163539a6d16b7c85/charmlint-0.5.0-py3-none-any.whl", hash = "sha256:cf2f721238fc6f48e179b246b1a603959aad698ab7d1952538d8b2588c71c28a", size = 115461, upload-time = "2026-12-04T01:34:59.947Z" },
+]
+
+[[package]]
 name = "charset-normalizer"
 version = "3.5.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1238,6 +1250,7 @@ dev = [
     { name = "charmed-slurm-slurmdbd-interface" },
     { name = "charmed-slurm-slurmrestd-interface" },
     { name = "charmlibs-apt" },
+    { name = "charmlint" },
     { name = "codespell" },
     { name = "cosl" },
     { name = "coverage" },
@@ -1276,6 +1289,7 @@ requires-dist = [
     { name = "charmed-slurm-slurmdbd-interface", marker = "extra == 'dev'", editable = "internal/slurmdbd-interface" },
     { name = "charmed-slurm-slurmrestd-interface", marker = "extra == 'dev'", editable = "internal/slurmrestd-interface" },
     { name = "charmlibs-apt", marker = "extra == 'dev'", specifier = "~=1.0" },
+    { name = "charmlint", marker = "extra == 'dev'", specifier = "~=0.3" },
     { name = "codespell", marker = "extra == 'dev'" },
     { name = "cosl", marker = "extra == 'dev'", specifier = "~=1.12" },
     { name = "coverage", extras = ["toml"], marker = "extra == 'dev'" },
@@ -1285,7 +1299,7 @@ requires-dist = [
     { name = "jubilant", marker = "extra == 'dev'", specifier = "~=1.15" },
     { name = "nvidia-ml-py", marker = "extra == 'dev'", specifier = "==13.615.71" },
     { name = "ops", marker = "extra == 'dev'", specifier = "~=3.10.0" },
-    { name = "ops", extras = ["testing"], marker = "extra == 'dev'", specifier = "~=3.10.1" },
+    { name = "ops", extras = ["testing"], marker = "extra == 'dev'", specifier = "~=3.10" },
     { name = "psutil", marker = "extra == 'dev'", specifier = "~=7.2" },
     { name = "pydantic", marker = "extra == 'dev'", specifier = "~=2.14" },
     { name = "pyfakefs", marker = "extra == 'dev'", specifier = "==6.3.2" },
@@ -1318,7 +1332,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "charmed-hpc-libs", extras = ["ops"], specifier = ">=0.8.0" },
+    { name = "charmed-hpc-libs", extras = ["ops"], specifier = "~=0.8.0" },
     { name = "cryptography", specifier = "~=51.0" },
     { name = "nvidia-ml-py", specifier = "==13.615.71" },
     { name = "slurmutils", specifier = ">=1.1.1,<2.0.0" },

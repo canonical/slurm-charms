@@ -752,6 +752,8 @@ def lint_cli(
     uv_run(["codespell"] + (["-w"] if fix else []) + files, cwd=ROOT_DIR)
     logging.info("Running ruff...")
     uv_run(["ruff", "check"] + (["--fix"] if fix else []) + files, cwd=ROOT_DIR)
+    logging.info("Running charmlint...")
+    uv_run(["charmlint", "."], cwd=ROOT_DIR)
 
 
 def typecheck_cli(
