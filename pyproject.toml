@@ -35,8 +35,8 @@ dev = [
     "cosl ~= 1.12",
     "cryptography~=51.0",
     "influxdb == 5.3.2",
-    "nvidia-ml-py==13.615.71",
-    "ops ~= 3.10.0",
+    "nvidia-ml-py==13.620.70",
+    "ops~=3.11.0",
     "psutil ~= 7.2",
     "pydantic ~= 2.14",
     "slurm-ops",
@@ -53,7 +53,7 @@ dev = [
 
     # Integration
     "aiosmtpd == 1.4.6",
-    "jubilant~=1.15",
+    "jubilant~=1.16",
     "pytest ~= 9.1",
     "pytest-jubilant-bdd~=0.21",
     "pytest-order ~= 1.5",
