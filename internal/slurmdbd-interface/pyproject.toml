@@ -22,7 +22,7 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "charmed-slurm-slurmctld-interface",
-    "ops ~= 3.0",
+    "ops~=3.11",
 ]
 
 [build-system]
